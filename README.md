@@ -51,14 +51,14 @@ HAVING
 ORDER BY 
     avg_tokens DESC,
     user_id ASC;
-_________________________________________________________________________________________
+___________________________________________________________________________________
 
 ### 511. Game Play Analysis I
 select player_id, first_login  from(select player_id, event_date as first_login,
 row_number() over (partition by player_id  order by event_date asc) as row_num
  from activity ) a
  where row_num=1
- ________________________________________________________________________________________
+ _____________________________________________________________________________________
 
  ### 1661. Average Time of Process per Machine
 
@@ -87,7 +87,7 @@ SELECT
 FROM Register r
 GROUP BY r.contest_id
 ORDER BY percentage DESC, r.contest_id ASC
-_______________________________________________________________________________
+_________________________________________________________________________
 ### 3475. DNA Pattern Recognition
 select sample_id , dna_sequence , species , 
 CASE 
