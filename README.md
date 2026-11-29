@@ -897,7 +897,7 @@ FROM
     GROUP BY m.movie_id, m.title
     ORDER BY AVG(CAST(mr.rating AS FLOAT)) DESC, m.title ASC
 ) B;
-____________________________________________________________________________________
+_________________________________________________________________________________
 ### 3626. Find Stores with Inventory Imbalance
 WITH ranked_inventory AS (
     SELECT
@@ -996,7 +996,7 @@ WHERE rn = 1
   AND monthly_amount < max_historical_amount * 0.50
   AND DATEDIFF(day, first_event_date, last_event_date) >= 60
 ORDER BY days_as_subscriber DESC, user_id ASC;
-___________________________________________________________________________________
+______________________________________________________________________________
 ### 3586. Find COVID Recovery Patients
 WITH first_positive AS (
     SELECT
@@ -1078,7 +1078,7 @@ WHERE l.latest_score > f.first_score
 ORDER BY
     f.student_id ASC,
     f.subject ASC;
-___________________________________________________________________________________
+________________________________________________________________________________
 ### 3611. Find Overbooked Employees
 WITH weekly_meetings AS (
     SELECT
