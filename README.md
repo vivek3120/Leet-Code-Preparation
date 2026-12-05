@@ -2052,3 +2052,17 @@ class Solution:
                 return dp(i, j + 2) or (first_match and dp(i + 1, j))
             return first_match and dp(i + 1, j + 1)
         return dp(0, 0)
+___________________________________________________________________________________________
+### 7. Reverse Integer
+class Solution:
+    def reverse(self, x: int) -> int:
+        sign = -1 if x < 0 else 1
+        limit = 2147483648 if x < 0 else 2147483647
+        rev = 0
+        while x:
+            digit = abs(x % -10) if x < 0 else x % 10
+            if rev > (limit - digit) // 10:
+                return 0
+            rev = rev * 10 + digit
+            x = -(-x // 10) if x < 0 else x // 10
+        return sign * rev
