@@ -1119,7 +1119,7 @@ WHERE mh.meeting_heavy_weeks >= 2
 ORDER BY
     mh.meeting_heavy_weeks DESC,
     e.employee_name ASC;
-_______________________________________________________________________________________________
+____________________________________________________________________________________________
 ### 3601. Find Drivers with Improved Fuel Efficiency
 WITH trip_efficiency AS (
     SELECT
