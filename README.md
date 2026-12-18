@@ -2066,3 +2066,20 @@ class Solution:
             rev = rev * 10 + digit
             x = -(-x // 10) if x < 0 else x // 10
         return sign * rev
+_________________________________________________________________________________________
+### 528. Random Pick with Weight
+
+import random
+import bisect
+class Solution:
+    def __init__(self, w: List[int]):
+        self.prefix = []
+        total = 0
+        for weight in w:
+            total += weight
+            self.prefix.append(total)
+
+        self.total = total
+    def pickIndex(self) -> int:
+        target = random.randint(1, self.total)
+        return bisect.bisect_left(self.prefix, target)
