@@ -2083,3 +2083,13 @@ class Solution:
     def pickIndex(self) -> int:
         target = random.randint(1, self.total)
         return bisect.bisect_left(self.prefix, target)
+_____________________________________________________________________________________
+### 55. Jump Game
+class Solution:
+    def canJump(self, nums: list[int]) -> bool:
+        max_reach = 0
+        for i in range(len(nums)):
+            if i > max_reach:
+                return False
+            max_reach = max(max_reach, i + nums[i])
+        return True
