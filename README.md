@@ -2093,3 +2093,14 @@ class Solution:
                 return False
             max_reach = max(max_reach, i + nums[i])
         return True
+_______________________________________________________________________________________
+### 520. Detect Capital
+class Solution:
+    def detectCapitalUse(self, word: str) -> bool:
+        if word.isupper():
+            return True
+        if word.islower():
+            return True
+        if word.istitle():
+            return True
+        return False
