@@ -2130,3 +2130,14 @@ class Solution:
                 backtrack(index + 1, current + letter)
         backtrack(0, "")
         return result
+_____________________________________________________________________________________
+### 518. Coin Change II
+
+class Solution:
+    def change(self, amount: int, coins: list[int]) -> int:
+        dp = [0] * (amount + 1)
+        dp[0] = 1
+        for coin in coins:
+            for i in range(coin, amount + 1):
+                dp[i] += dp[i - coin]
+        return dp[amount]
