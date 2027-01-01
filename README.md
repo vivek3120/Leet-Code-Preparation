@@ -2141,3 +2141,16 @@ class Solution:
             for i in range(coin, amount + 1):
                 dp[i] += dp[i - coin]
         return dp[amount]
+____________________________________________________________________________________
+### 521. Longest Uncommon Subsequence I
+class Solution:
+    def findLUSlength(self, a: str, b: str) -> int:
+        if a == b:
+            return -1
+        return max(len(a), len(b))
+sol = Solution()
+
+print(sol.findLUSlength("aba", "cdc"))
+print(sol.findLUSlength("aaa", "bbb"))
+print(sol.findLUSlength("aaa", "aaa"))
+print(sol.findLUSlength("abcd", "abce"))
